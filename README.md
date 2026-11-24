@@ -1,5 +1,7 @@
 # Physics-informed MARL for distribution system restoration: a controlled evaluation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24504500.svg)](https://doi.org/10.5281/zenodo.24504500)
+
 Code, data, and trained policies for the manuscript
 
 > D. A. Bromberger and V. J. Garcia, *Physics-Informed Multi-Agent Reinforcement Learning for Distribution System Restoration under Extreme Weather: A Controlled Evaluation against Heuristic and Model-Based Benchmarks*, submitted to *Applied Energy* (under revision).
@@ -127,6 +129,14 @@ The suffixes `v2` and `v5` are historical. `v2` names the corrected environment 
 - **Optimizer and oracle results.** The published results were computed with the previous campaign's code, which differs only in the agents' observation; these two benchmarks do not read the observation. Re-evaluating them with this repository gives identical files (checked for seeds 42 and 7777); `run_campaign.sh` recomputes them.
 - **The causal optimizer has a perfect model.** It plans on a copy of the environment, so it knows the current line failures and the exact loads, but not future failures.
 - **Legacy pipeline.** `mappo_core.py` also contains the development pipeline (`TrainingManager`, `ExperimentManager`, `run_complete_experiment`) and the layer demonstrations. They are kept because the patched classes are defined alongside them. The experiments of the paper use only `run_v2_campaign.py` and `run_v2_evaluation.py`.
+
+## How to cite
+
+If you use this code or data, please cite the archived release:
+
+> D. A. Bromberger and V. J. Garcia, *marl-restoration-controlled-evaluation* (v1.0.0), Zenodo, 2026. https://doi.org/10.5281/zenodo.24504500
+
+and the article, once published (reference above).
 
 ## License
 
