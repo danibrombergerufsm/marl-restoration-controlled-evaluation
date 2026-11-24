@@ -334,12 +334,14 @@ class ResidualGATLayer(nn.Module):
         x: torch.Tensor,
         edge_index: torch.Tensor,
         edge_attr: Optional[torch.Tensor] = None,
+        batch: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
         """
         Args:
             x: [N, in_channels]
             edge_index: [2, E]
             edge_attr: [E, edge_dim] or None
+            batch: graph index of each node [N] or None (single graph)
         
         Returns:
             x_out: [N, actual_out]
@@ -349,8 +351,8 @@ class ResidualGATLayer(nn.Module):
         # GATv2 convolution
         x = self.conv(x, edge_index, edge_attr=edge_attr)
         
-        # Normalization
-        x = self.norm(x)
+        # Normalization (per graph: in a mini-batch, each graph is normalized separately)
+        x = self.norm(x, batch) if self.use_layer_norm else self.norm(x)
         
         # Activation + dropout
         x = self.activation(x)
@@ -469,7 +471,7 @@ class GraphEncoder(nn.Module):
         # Encoding
         h = x
         for layer in self.layers:
-            h = layer(h, edge_index, edge_attr)
+            h = layer(h, edge_index, edge_attr, batch)
         
         node_embeddings = h
         

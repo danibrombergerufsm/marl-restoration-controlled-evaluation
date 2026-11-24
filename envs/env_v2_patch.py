@@ -60,6 +60,10 @@ import numpy as np
 # Configuration
 # ============================================================================
 
+# Voltage below which served load is counted as not served in the undervoltage sensitivity
+UV_THRESHOLD_PU = 0.90
+
+
 @dataclass
 class EnvV2Config:
     # Event-level fragility (Weibull), calibrated by Monte Carlo for an expected
@@ -414,6 +418,23 @@ def apply_env_v2_patch(mod, cfg: Optional[EnvV2Config] = None) -> EnvV2Config:
 
         frac = self._compute_served_fraction()
         load_by_bus = self.load_by_bus
+        # Metrics only (observation and reward are unchanged). If the AC power flow of the
+        # substation-connected component does not converge (voltage collapse), its load is
+        # counted as not served in this step, instead of being inferred from the topology.
+        nonconv = physics_result is None or any(
+            v.violation_type == "convergence" for v in physics_result.violations) or \
+            not bool(getattr(self.net, "converged", False))
+        comp = _components(mod.NUM_BUSES, _in_service_edges(self.net))
+        sub = comp == comp[0]
+        if nonconv:
+            frac = frac.copy()
+            frac[sub] = 0.0
+        # Sensitivity: load of substation-connected buses below 0.90 pu counted as not served
+        uv = np.zeros(mod.NUM_BUSES, bool)
+        if not nonconv and len(self.net.res_bus) == mod.NUM_BUSES:
+            vm = self.net.res_bus.vm_pu.values
+            uv = sub & np.isfinite(vm) & (vm < UV_THRESHOLD_PU) & (load_by_bus > 0)
+        uv_unserved_mw = float((load_by_bus[uv] * frac[uv]).sum())
         customers = load_by_bus > 0
         unserved_frac = np.where(customers, 1.0 - frac, 0.0)     # fraction of customers without supply per bus
         unserved_mw = float((load_by_bus * (1.0 - frac)).sum())
@@ -438,9 +459,10 @@ def apply_env_v2_patch(mod, cfg: Optional[EnvV2Config] = None) -> EnvV2Config:
             "isolated_buses": int((frac < 1.0 - 1e-9).sum()),
             "restored": bool((frac >= 1.0 - 1e-9).all()),
             "violations": {"voltage": v_viol, "line": l_viol, "radiality": r_viol},
-            "nonconvergence": physics_result is None or any(
-                v.violation_type == "convergence" for v in physics_result.violations),
+            "nonconvergence": nonconv,
             "ens_step": unserved_mw * self.v2.dt_hours,           # MWh
+            "ens_step_uv090": (unserved_mw + uv_unserved_mw) * self.v2.dt_hours,   # MWh, sensitivity
+            "undervoltage_buses": int(uv.sum()),
             "unserved_mw": unserved_mw,
             "served_fraction": 1.0 - unserved_mw / max(load_by_bus.sum(), 1e-9),
             "customer_hours_interrupted": float(unserved_frac.sum()) * self.v2.dt_hours,
@@ -586,7 +608,7 @@ def evaluate_agent_v2(mod, env, agent, scenario: str, n_episodes: int = 20) -> D
         obs = env.current_obs
         if hasattr(agent, "on_episode_start"):      # optimization benchmarks
             agent.on_episode_start(env)
-        acc = dict(reward=0.0, ens_mwh=0.0, cust_h=0.0, interruptions=0, v_viol=0, l_viol=0,
+        acc = dict(reward=0.0, ens_mwh=0.0, ens_uv=0.0, uv_steps=0, cust_h=0.0, interruptions=0, v_viol=0, l_viol=0,
                    r_viol=0, nonconv=0, dg_mwh=0.0, served=[], crit=[], failed=0, n_cust=1,
                    decision_s=0.0)
         for _t in range(env.episode_length):
@@ -596,6 +618,8 @@ def evaluate_agent_v2(mod, env, agent, scenario: str, n_episodes: int = 20) -> D
             obs, r, term, trunc, info = env.step(action)
             acc["reward"] += r
             acc["ens_mwh"] += info["ens_step"]
+            acc["ens_uv"] += info["ens_step_uv090"]
+            acc["uv_steps"] += int(info["undervoltage_buses"] > 0)
             acc["cust_h"] += info["customer_hours_interrupted"]
             acc["interruptions"] += info["new_customer_interruptions"]
             acc["v_viol"] += int(info["violations"]["voltage"] > 0)
@@ -613,6 +637,8 @@ def evaluate_agent_v2(mod, env, agent, scenario: str, n_episodes: int = 20) -> D
         rows.append({
             "reward": acc["reward"],
             "ens_mwh": acc["ens_mwh"],
+            "ens_mwh_uv090": acc["ens_uv"],
+            "steps_undervoltage090_pct": 100.0 * acc["uv_steps"] / T,
             "saidi_min": acc["cust_h"] * 60.0 / acc["n_cust"],
             "saifi": acc["interruptions"] / acc["n_cust"],
             "mean_served_fraction": float(np.mean(acc["served"])),
