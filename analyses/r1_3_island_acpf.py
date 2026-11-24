@@ -57,7 +57,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 OUT = os.path.join(ROOT, "analyses", "r1_3_island_acpf")
-TRAIN = os.path.join(ROOT, "training_results_v5")
+TRAIN = os.path.join(ROOT, "training_results_v6")
 SEEDS = [42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 7777]
 SCENARIOS = ["NORMAL", "ALERT", "STORM", "HURRICANE"]     # order of the official evaluation
 METHODS = {33: ["mappo_gnn_pirl", "mlp_mappo", "greedy_fixed", "rolling_optimizer"],
@@ -221,7 +221,7 @@ def run_job(job):
 
 def summarize(network):
     d = os.path.join(OUT, f"ieee{network}")
-    off = os.path.join(ROOT, "evaluation_results_v5", f"ieee{network}", "raw")
+    off = os.path.join(ROOT, "evaluation_results_v6", f"ieee{network}", "raw")
     rows, check = [], []
     dt = 1.0
     for m in METHODS[network]:
@@ -280,14 +280,59 @@ def summarize(network):
               f"  losses {r['mean_losses_pct']:.1f}%  ENS {r['ens_mwh']:6.2f} -> min shed {r['ens_min_shedding']:6.2f} | strict {r['ens_if_infeasible_unserved']:6.2f}")
 
 
+def paired_vs_greedy():
+    """Paired t-tests (over seeds) of the ENS of each method against the corrected greedy
+    heuristic, as simulated ("orig") and with the two corrections of the AC check:
+    "min" (minimum load shedding that makes each island feasible) and "strict" (load of
+    infeasible islands counted as not served). Writes paired_vs_greedy.json."""
+    from scipy import stats
+    out = []
+    for net in (33, 69):
+        d = os.path.join(OUT, f"ieee{net}")
+        def per_seed(m, sc, mode):
+            v = {}
+            for s in SEEDS:
+                f = os.path.join(d, f"{m}_seed{s}.json")
+                if not os.path.exists(f):
+                    continue
+                x = json.load(open(f))
+                isl = [r for r in x["islands"] if r["scenario"] == sc]
+                e = x["eval"][sc]["ens_mwh"]
+                if mode == "min":
+                    e += sum(r["min_shed_mw"] for r in isl) / 20
+                elif mode == "strict":
+                    e += sum(r["served_mw"] for r in isl if not r["feasible"]) / 20
+                v[s] = e
+            return v
+        for sc in ("STORM", "HURRICANE"):
+            for mode in ("orig", "min", "strict"):
+                g = per_seed("greedy_fixed", sc, mode)
+                for m in METHODS[net]:
+                    if m == "greedy_fixed":
+                        continue
+                    v = per_seed(m, sc, mode)
+                    ss = sorted(set(v) & set(g))
+                    if len(ss) < 2:
+                        continue
+                    a, b = np.array([v[s] for s in ss]), np.array([g[s] for s in ss])
+                    out.append({"net": net, "sc": sc, "mode": mode, "method": m, "ens": float(a.mean()),
+                                "greedy": float(b.mean()), "diff": float((a - b).mean()),
+                                "p": float(stats.ttest_rel(a, b).pvalue)})
+    json.dump(out, open(os.path.join(OUT, "paired_vs_greedy.json"), "w"), indent=1)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--network", type=int, choices=[33, 69], required=True)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--summarize", action="store_true")
+    ap.add_argument("--paired", action="store_true", help="only write paired_vs_greedy.json (both feeders)")
     ap.add_argument("--seeds", nargs="+", type=int, default=SEEDS)
     ap.add_argument("--methods", nargs="+", default=None)
     a = ap.parse_args()
+    if a.paired:
+        return paired_vs_greedy()
     if a.summarize:
         return summarize(a.network)
     methods = a.methods or METHODS[a.network]

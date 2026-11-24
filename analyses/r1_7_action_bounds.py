@@ -15,7 +15,7 @@ mod=load_patched_module(33)
 out={}
 for seed in [42,123,456,789,1024,2048,3141,4096,5555,7777]:
   for det in (False,True):
-    ag=_make_method(mod,"mappo_gnn_pirl",seed,"training_results_v5",150_000); ag.deterministic=det
+    ag=_make_method(mod,"mappo_gnn_pirl",seed,"training_results_v6",150_000); ag.deterministic=det
     rec={"dg":[],"emes":[]}
     sel=ag.select_action
     def wrap(o):

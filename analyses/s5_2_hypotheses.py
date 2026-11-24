@@ -6,12 +6,13 @@ short"), with the TRAINED policies (no retraining), in the protocol of the offic
 (env seed 10000+S, deterministic policy, 20 episodes per scenario).
 
 Methods evaluated (IEEE 33-bus, Storm and Hurricane):
-    mappo        MAPPO-GNN-PIRL policy (reference; ENS must reproduce r2_sensitivity/base_sh)
+    mappo        MAPPO-GNN-PIRL policy (reference; ENS must reproduce the official evaluation files)
     greedy       corrected greedy heuristic (reference)
     hyb_gsw      greedy switching + MAPPO DG/EMES dispatch      -> cost of the learned dispatch
     hyb_msw      MAPPO switching + greedy DG/EMES dispatch      -> cost of the learned switching
-    mappo_phi1   MAPPO with the P action of every DG/EMES unit fixed at +1 (cover the whole island
-                 deficit); Q, EMES mode and switching from MAPPO -> is the dispatch loss under-supply?
+    mappo_phi1   MAPPO with every ISLANDED DG/EMES unit covering the whole deficit of its island
+                 (phi = 1); grid-connected units, Q, EMES mode and switching from MAPPO
+                 -> is the dispatch loss under-supply?
 Saturation (mappo): for each applied P component (through _island_fraction_dispatch), records
 whether the unit was in an island or connected to the substation and whether the action was above
 +1, below -1, or within [-1, 1].
@@ -49,9 +50,12 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 OUT = os.path.join(ROOT, "analyses", "s5_2_hypotheses")
-TRAIN = os.path.join(ROOT, "training_results_v5")
-# sanity reference: r2_sensitivity/base_sh (same random stream: starts in STORM; env.reset() takes no seed)
-OFFICIAL = os.path.join(ROOT, "analyses", "r2_sensitivity", "base_sh")
+TRAIN = os.path.join(ROOT, "training_results_v6")
+# sanity reference: the official evaluation files. env.reset() takes no seed, so the random
+# stream depends on the order of the scenarios: Normal and Alert are run first (and discarded)
+# so that Storm and Hurricane see the same events as the official evaluation (Table 2).
+OFFICIAL = os.path.join(ROOT, "evaluation_results_v6", "ieee33", "raw")
+WARMUP_SCENARIOS = ["NORMAL", "ALERT"]
 SEEDS = [42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 7777]
 METHODS = ["mappo", "greedy", "hyb_gsw", "hyb_msw", "mappo_phi1"]
 SCENARIOS = ["STORM", "HURRICANE"]
@@ -120,7 +124,22 @@ def run_job(job):
                 sat.append(("dg", comp[int(env.net.sgen.at[idx, "bus"])] != comp[0], float(dg_a[2 * i])))
             for i, idx in enumerate(env.emes_sgen_indices):
                 sat.append(("emes", comp[int(env.net.sgen.at[idx, "bus"])] != comp[0], float(em_a[2 * i])))
-            return orig_ifd(action_dict)
+            if m != "mappo_phi1":
+                return orig_ifd(action_dict)
+            # phi = 1 intervention: islanded units cover the whole deficit of their island;
+            # grid-connected units keep the policy's command (storage charging is unchanged)
+            orig_ifd(action_dict)
+            grid = {idx: (float(env.net.sgen.at[idx, "p_mw"]), float(env.net.sgen.at[idx, "q_mvar"]))
+                    for idx in list(env.dg_sgen_indices) + list(env.emes_sgen_indices)
+                    if comp[int(env.net.sgen.at[idx, "bus"])] == comp[0]}
+            a1 = dict(action_dict)
+            dg1 = dg_a.copy(); dg1[0::2] = 1.0
+            em1 = em_a.copy(); em1[0:-1:2] = 1.0
+            a1["dg"], a1["emes"] = dg1, em1
+            orig_ifd(a1)
+            for idx, (pv, qv) in grid.items():
+                env.net.sgen.at[idx, "p_mw"] = pv
+                env.net.sgen.at[idx, "q_mvar"] = qv
         env._island_fraction_dispatch = ifd
 
         diag = {"cls": [], "rev": 0, "dso_steps": 0, "load_dso_change": [], "load_cont_change": []}
@@ -159,10 +178,7 @@ def run_job(job):
                     a = dict(self._mappo_action(obs))
                     a["dso"] = g["dso"]
                 elif m == "mappo_phi1":
-                    a = dict(self._mappo_action(obs))
-                    dg = np.array(a["dg"], dtype=np.float32, copy=True); dg[0::2] = 1.0
-                    em = np.array(a["emes"], dtype=np.float32, copy=True); em[0:-1:2] = 1.0
-                    a["dg"], a["emes"] = dg, em
+                    a = self._mappo_action(obs)              # phi = 1 is applied in the dispatch (ifd)
                 else:                                       # hyb_msw
                     ma = self._mappo_action(obs)
                     a = greedy._der_dispatch(obs, {"dso": np.array([int(ma["dso"][0])], dtype=np.float32)})
@@ -179,6 +195,8 @@ def run_job(job):
 
         agent = Hybrid()
         res = {}
+        for sc in WARMUP_SCENARIOS:
+            evaluate_agent_v2(mod, env, agent, sc, n_episodes=20)
         for sc in SCENARIOS:
             for k in ("cls", "load_dso_change", "load_cont_change"):
                 diag[k] = []

@@ -78,6 +78,8 @@ def _vals(raw_dir, method, scen, key="ens_mwh", seeds=SEEDS10):
         p = os.path.join(_alert100(raw_dir, scen), f"{method}_seed{s}.json")
         if os.path.exists(p):
             out.append(json.load(open(p))["results"][scen]["mean"][key])
+        else:
+            print(f"WARNING: missing {os.path.relpath(p, ROOT)} (figure averages fewer seeds)")
     return np.array(out)
 
 

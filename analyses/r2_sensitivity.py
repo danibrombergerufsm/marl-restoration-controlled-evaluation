@@ -38,8 +38,8 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 OUT = os.path.join(ROOT, "analyses", "r2_sensitivity")
-TRAIN = os.path.join(ROOT, "training_results_v5")
-OFFICIAL = os.path.join(ROOT, "evaluation_results_v5", "ieee33", "raw")
+TRAIN = os.path.join(ROOT, "training_results_v6")
+OFFICIAL = os.path.join(ROOT, "evaluation_results_v6", "ieee33", "raw")
 SEEDS = [42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 7777]
 METHODS = ["mappo_gnn_pirl", "mlp_mappo", "greedy_fixed", "rolling_optimizer"]
 VARIANTS = {

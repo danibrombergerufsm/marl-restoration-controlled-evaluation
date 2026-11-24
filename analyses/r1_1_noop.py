@@ -1,5 +1,5 @@
 """
-analyses/r1_1_noop_v5.py
+analyses/r1_1_noop.py
 ========================
 Availability and use of the DSO no-operation (paper, Section 2.3; reviewer comment R1.1), with
 the trained policies (no retraining). "Open tie-line k" is always admissible and leaves the
@@ -7,8 +7,8 @@ topology unchanged when tie-line k is already open (no-op). Per DSO decision ste
     no_noop      all tie-lines are closed, so no admissible action keeps the topology
     chose_noop   the policy chose an action that kept the topology
 Same protocol as the evaluation (env seed 10000+S, deterministic policy, 20 episodes per scenario).
-Read-only: writes analyses/r1_1_noop_v5.json.
-Usage: python3 analyses/r1_1_noop_v5.py
+Read-only: writes analyses/r1_1_noop.json.
+Usage: python3 analyses/r1_1_noop.py
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def run(job):
     from run_v2_campaign import load_patched_module
     from envs.env_v2_patch import evaluate_agent_v2
     mod = load_patched_module(33)
-    agent = _make_method(mod, job["method"], job["seed"], os.path.join(ROOT, "training_results_v5"), 150_000)
+    agent = _make_method(mod, job["method"], job["seed"], os.path.join(ROOT, "training_results_v6"), 150_000)
     env = mod.SimulatedEnvironment(seed=EVAL_SEED_OFFSET + job["seed"], episode_length=24)
     env.eval_seed = EVAL_SEED_OFFSET + job["seed"]
     ties = list(mod.TIE_LINE_INDICES)
@@ -73,7 +73,7 @@ def main():
             summ[f"{m}_{sc}"] = {"steps": st,
                                  "pct_no_noop_available": 100 * sum(by[s][sc]["no_noop"] for s in by) / st,
                                  "pct_topology_kept": 100 * sum(by[s][sc]["chose_noop"] for s in by) / st}
-    json.dump({"per_seed": res, "summary": summ}, open(os.path.join(ROOT, "analyses", "r1_1_noop_v5.json"), "w"), indent=1)
+    json.dump({"per_seed": res, "summary": summ}, open(os.path.join(ROOT, "analyses", "r1_1_noop.json"), "w"), indent=1)
     print(json.dumps(summ, indent=1))
 
 
