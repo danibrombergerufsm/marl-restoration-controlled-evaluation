@@ -1,0 +1,380 @@
+{
+ "per_seed": {
+  "mappo_gnn_pirl": {
+   "42": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 476
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 387
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 115
+    }
+   },
+   "456": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 479
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 407
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 354
+    }
+   },
+   "123": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 477
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 446
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 439
+    }
+   },
+   "789": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 471
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 269
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 241
+    }
+   },
+   "1024": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 472
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 420
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 480
+    }
+   },
+   "2048": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 454
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 240
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 139
+    }
+   },
+   "3141": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 478
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 459
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 446
+    }
+   },
+   "4096": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 477
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 448
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 431
+    }
+   },
+   "5555": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 478
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 456
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 449
+    }
+   },
+   "7777": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 477
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 450
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 436
+    }
+   }
+  },
+  "greedy_fixed": {
+   "42": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 476
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 1,
+     "chose_noop": 431
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 420
+    }
+   },
+   "123": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 474
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 3,
+     "chose_noop": 430
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 431
+    }
+   },
+   "456": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 476
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 3,
+     "chose_noop": 431
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 33,
+     "chose_noop": 425
+    }
+   },
+   "789": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 473
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 425
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 425
+    }
+   },
+   "1024": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 472
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 9,
+     "chose_noop": 419
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 15,
+     "chose_noop": 430
+    }
+   },
+   "2048": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 469
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 427
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 426
+    }
+   },
+   "3141": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 476
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 3,
+     "chose_noop": 428
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 13,
+     "chose_noop": 436
+    }
+   },
+   "4096": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 475
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 434
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 424
+    }
+   },
+   "5555": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 476
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 7,
+     "chose_noop": 427
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 15,
+     "chose_noop": 423
+    }
+   },
+   "7777": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 477
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 436
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 431
+    }
+   }
+  }
+ },
+ "summary": {
+  "mappo_gnn_pirl_ALERT": {
+   "steps": 4800,
+   "pct_no_noop_available": 0.0,
+   "pct_topology_kept": 98.72916666666667
+  },
+  "mappo_gnn_pirl_STORM": {
+   "steps": 4800,
+   "pct_no_noop_available": 0.0,
+   "pct_topology_kept": 82.95833333333333
+  },
+  "mappo_gnn_pirl_HURRICANE": {
+   "steps": 4800,
+   "pct_no_noop_available": 0.0,
+   "pct_topology_kept": 73.54166666666667
+  },
+  "greedy_fixed_ALERT": {
+   "steps": 4800,
+   "pct_no_noop_available": 0.0,
+   "pct_topology_kept": 98.83333333333333
+  },
+  "greedy_fixed_STORM": {
+   "steps": 4800,
+   "pct_no_noop_available": 0.5416666666666666,
+   "pct_topology_kept": 89.33333333333333
+  },
+  "greedy_fixed_HURRICANE": {
+   "steps": 4800,
+   "pct_no_noop_available": 1.5833333333333333,
+   "pct_topology_kept": 88.97916666666667
+  }
+ }
+}

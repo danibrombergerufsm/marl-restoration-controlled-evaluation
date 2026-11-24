@@ -1,0 +1,208 @@
+{
+  "created": "2026-11-20T02:52:55.074264",
+  "preset": "custom",
+  "jobs": [
+    {
+      "network": 33,
+      "variant": "no_island_action",
+      "seed": 42,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_island_action",
+      "seed": 123,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_island_action",
+      "seed": 456,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_island_action",
+      "seed": 789,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_island_action",
+      "seed": 1024,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_action_mask",
+      "seed": 42,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_action_mask",
+      "seed": 123,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_action_mask",
+      "seed": 456,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_action_mask",
+      "seed": 789,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_action_mask",
+      "seed": 1024,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_physics",
+      "seed": 42,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_physics",
+      "seed": 123,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_physics",
+      "seed": 456,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_physics",
+      "seed": 789,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    },
+    {
+      "network": 33,
+      "variant": "no_physics",
+      "seed": 1024,
+      "steps": 150000,
+      "checkpoint_every": 30000,
+      "keep_intermediate": false,
+      "out_dir": "<repository root>/training_results_v5"
+    }
+  ],
+  "env_v2_config": {
+    "fragility_lambda_kmh": 110.0,
+    "fragility_k": 3.5,
+    "event_steps": 24,
+    "kappa_range": [
+      0.5,
+      1.0
+    ],
+    "kappa_seed": 2026,
+    "max_concurrent_failures": 10,
+    "wind_ar_phi": 0.8,
+    "dt_hours": 1.0,
+    "emes_capacity_mwh": 1.0,
+    "emes_soc_bounds": [
+      10.0,
+      90.0
+    ],
+    "der_islanding": true,
+    "partial_shedding": true,
+    "critical_fraction": 0.2,
+    "critical_weight": 3.0,
+    "v_min_pu": 0.9,
+    "observe_failures": true
+  },
+  "variants": {
+    "no_action_mask": {
+      "der_param": "island_fraction",
+      "action_mask": false,
+      "value_norm": true,
+      "uncertainty_feed": true,
+      "aux_weather_coef": 0.1
+    },
+    "no_island_action": {
+      "der_param": "absolute",
+      "action_mask": true,
+      "value_norm": true,
+      "uncertainty_feed": true,
+      "aux_weather_coef": 0.1
+    },
+    "no_physics": {
+      "der_param": "island_fraction",
+      "action_mask": true,
+      "value_norm": true,
+      "uncertainty_feed": true,
+      "aux_weather_coef": 0.1,
+      "use_physics_loss": false
+    }
+  },
+  "sha256": {
+    "main.ipynb": "bc9a3674badbbd592e6b05f110a2aa35ac9edbab67dff303012e72f1fe025196",
+    "envs/env_v2_patch.py": "b3ea70a85964318ff926f79b1e9c1a1091eaee8111e24285f84f4206bee06386",
+    "envs/agents_v2.py": "16826e1b56aa51516baa371bb520213c5656f9dc018f23ac0d0c924661966eea",
+    "envs/optimization_benchmarks.py": "7f0facb5f439ee188a7f667404bd06951adb8f4ad8fbf4d350c40bcab72dde14",
+    "envs/ieee69bus_env.py": "5ae87a141018e9d0dc4d84ea5ed8644e6e4472e038bad121928feca5545aff9b",
+    "run_v2_campaign.py": "5a3e907f7f94866bfadf02146182043b2284476ab30ee14e46d3fe8f79ef643d"
+  },
+  "versions": {
+    "python": "3.14.0",
+    "numpy": "2.3.5",
+    "torch": "2.12.1",
+    "pandapower": "3.4.0"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 8
+  }
+}

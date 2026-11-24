@@ -1,0 +1,73 @@
+{
+  "network": 69,
+  "episodes": 200,
+  "cap": 10,
+  "R1_8": {
+    "NORMAL": {
+      "failures_capped_mean": 0.01,
+      "failures_capped_p95": 0.0,
+      "failures_uncapped_mean": 0.01,
+      "failures_uncapped_p95": 0.0,
+      "failures_uncapped_max": 1,
+      "pct_episodes_cap_binds": 0.0,
+      "pct_failures_suppressed": 0.0,
+      "step_cap_reached_median": null,
+      "per_line_prob_ratio_capped_over_uncapped_min": 1.0,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 1.0
+    },
+    "ALERT": {
+      "failures_capped_mean": 0.545,
+      "failures_capped_p95": 2.0,
+      "failures_uncapped_mean": 0.545,
+      "failures_uncapped_p95": 2.0,
+      "failures_uncapped_max": 3,
+      "pct_episodes_cap_binds": 0.0,
+      "pct_failures_suppressed": 0.0,
+      "step_cap_reached_median": null,
+      "per_line_prob_ratio_capped_over_uncapped_min": 1.0,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 1.0
+    },
+    "STORM": {
+      "failures_capped_mean": 7.27,
+      "failures_capped_p95": 10.0,
+      "failures_uncapped_mean": 7.55,
+      "failures_uncapped_p95": 12.0,
+      "failures_uncapped_max": 18,
+      "pct_episodes_cap_binds": 14.5,
+      "pct_failures_suppressed": 3.7086092715231787,
+      "step_cap_reached_median": 19.0,
+      "per_line_prob_ratio_capped_over_uncapped_min": 0.7777777777777779,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 0.9615219392188924
+    },
+    "HURRICANE": {
+      "failures_capped_mean": 10.0,
+      "failures_capped_p95": 10.0,
+      "failures_uncapped_mean": 47.605,
+      "failures_uncapped_p95": 57.0,
+      "failures_uncapped_max": 60,
+      "pct_episodes_cap_binds": 100.0,
+      "pct_failures_suppressed": 78.99380317193572,
+      "step_cap_reached_median": 3.0,
+      "per_line_prob_ratio_capped_over_uncapped_min": 0.09473684210526316,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 0.19757338381794376
+    }
+  },
+  "R1_2": {
+    "NORMAL": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    },
+    "ALERT": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    },
+    "STORM": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    },
+    "HURRICANE": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    }
+  }
+}

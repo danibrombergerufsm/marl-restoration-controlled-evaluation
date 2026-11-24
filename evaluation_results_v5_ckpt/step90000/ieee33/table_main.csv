@@ -1,0 +1,5 @@
+method,scenario,ens_mwh,ens_ci_lo,ens_ci_hi,served_pct,critical_served_pct,saidi_min,saifi,voltage_viol_steps_pct,loop_steps_pct,decision_ms
+mappo_gnn_pirl,NORMAL,0.008,0.000,0.023,99.99,100.00,0.2,0.003,2.1,0.0,6.48
+mappo_gnn_pirl,ALERT,0.550,0.255,0.905,99.38,99.65,11.1,0.136,6.2,0.0,6.38
+mappo_gnn_pirl,STORM,10.092,8.076,12.257,88.68,91.02,185.0,0.855,15.1,0.0,6.14
+mappo_gnn_pirl,HURRICANE,46.770,44.179,49.305,47.54,45.96,756.1,1.330,4.3,0.0,6.10

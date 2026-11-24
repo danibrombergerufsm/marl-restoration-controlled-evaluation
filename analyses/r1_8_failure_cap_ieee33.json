@@ -1,0 +1,73 @@
+{
+  "network": 33,
+  "episodes": 300,
+  "cap": 10,
+  "R1_8": {
+    "NORMAL": {
+      "failures_capped_mean": 0.0033333333333333335,
+      "failures_capped_p95": 0.0,
+      "failures_uncapped_mean": 0.0033333333333333335,
+      "failures_uncapped_p95": 0.0,
+      "failures_uncapped_max": 1,
+      "pct_episodes_cap_binds": 0.0,
+      "pct_failures_suppressed": 0.0,
+      "step_cap_reached_median": null,
+      "per_line_prob_ratio_capped_over_uncapped_min": 1.0,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 1.0
+    },
+    "ALERT": {
+      "failures_capped_mean": 0.33666666666666667,
+      "failures_capped_p95": 2.0,
+      "failures_uncapped_mean": 0.33666666666666667,
+      "failures_uncapped_p95": 2.0,
+      "failures_uncapped_max": 2,
+      "pct_episodes_cap_binds": 0.0,
+      "pct_failures_suppressed": 0.0,
+      "step_cap_reached_median": null,
+      "per_line_prob_ratio_capped_over_uncapped_min": 1.0,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 1.0
+    },
+    "STORM": {
+      "failures_capped_mean": 3.8666666666666667,
+      "failures_capped_p95": 7.0,
+      "failures_uncapped_mean": 3.87,
+      "failures_uncapped_p95": 7.0,
+      "failures_uncapped_max": 11,
+      "pct_episodes_cap_binds": 0.3333333333333333,
+      "pct_failures_suppressed": 0.08613264427217916,
+      "step_cap_reached_median": 21.0,
+      "per_line_prob_ratio_capped_over_uncapped_min": 0.923076923076923,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 0.9979209979209979
+    },
+    "HURRICANE": {
+      "failures_capped_mean": 10.0,
+      "failures_capped_p95": 10.0,
+      "failures_uncapped_mean": 24.323333333333334,
+      "failures_uncapped_p95": 30.0,
+      "failures_uncapped_max": 32,
+      "pct_episodes_cap_binds": 100.0,
+      "pct_failures_suppressed": 58.88721392353022,
+      "step_cap_reached_median": 7.0,
+      "per_line_prob_ratio_capped_over_uncapped_min": 0.26890756302521013,
+      "per_line_prob_ratio_capped_over_uncapped_mean": 0.3896295036249361
+    }
+  },
+  "R1_2": {
+    "NORMAL": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    },
+    "ALERT": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    },
+    "STORM": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    },
+    "HURRICANE": {
+      "episodes": 40,
+      "identical_failure_sequences": 40
+    }
+  }
+}

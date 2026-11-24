@@ -1,0 +1,265 @@
+{
+ "rows": [
+  {
+   "scenario": "STORM",
+   "method": "mappo",
+   "n": 10,
+   "ens_mwh": 8.862255833800862,
+   "ops": 3.47,
+   "reversals": 0.9399999999999998,
+   "cls": {
+    "best": 0.6991666666666667,
+    "sub": 0.007708333333333333,
+    "neutral": 0.255,
+    "harmful": 0.038125
+   },
+   "diff_vs_greedy": 3.0209058258026653,
+   "p_vs_greedy": 0.0002162966376207514,
+   "pw_vs_greedy": 0.001953125
+  },
+  {
+   "scenario": "STORM",
+   "method": "greedy",
+   "n": 10,
+   "ens_mwh": 5.841350007998197,
+   "ops": 2.38,
+   "reversals": 0.0,
+   "cls": {
+    "best": 1.0,
+    "sub": 0.0,
+    "neutral": 0.0,
+    "harmful": 0.0
+   },
+   "diff_vs_mappo": -3.0209058258026653,
+   "p_vs_mappo": 0.0002162966376207514,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "STORM",
+   "method": "hyb_gsw",
+   "n": 10,
+   "ens_mwh": 6.6009018428020125,
+   "ops": 2.38,
+   "reversals": 0.0,
+   "cls": {
+    "best": 1.0,
+    "sub": 0.0,
+    "neutral": 0.0,
+    "harmful": 0.0
+   },
+   "diff_vs_greedy": 0.7595518348038145,
+   "p_vs_greedy": 0.00031238295830947853,
+   "pw_vs_greedy": 0.00390625,
+   "diff_vs_mappo": -2.2613539909988503,
+   "p_vs_mappo": 0.0014214133158235525,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "STORM",
+   "method": "hyb_msw",
+   "n": 10,
+   "ens_mwh": 7.645575039598344,
+   "ops": 3.4650000000000007,
+   "reversals": 0.9399999999999998,
+   "cls": {
+    "best": 0.6991666666666667,
+    "sub": 0.007708333333333333,
+    "neutral": 0.255,
+    "harmful": 0.038125
+   },
+   "diff_vs_greedy": 1.8042250316001471,
+   "p_vs_greedy": 0.0029151825159823004,
+   "pw_vs_greedy": 0.001953125,
+   "diff_vs_mappo": -1.2166807942025177,
+   "p_vs_mappo": 0.001573677364094422,
+   "pw_vs_mappo": 0.00390625
+  },
+  {
+   "scenario": "STORM",
+   "method": "mappo_phi1",
+   "n": 10,
+   "ens_mwh": 7.396471197552448,
+   "ops": 3.5150000000000006,
+   "reversals": 0.9649999999999999,
+   "cls": {
+    "best": 0.7002083333333334,
+    "sub": 0.007708333333333333,
+    "neutral": 0.2529166666666667,
+    "harmful": 0.03916666666666667
+   },
+   "diff_vs_greedy": 1.5551211895542496,
+   "p_vs_greedy": 0.003990015385599248,
+   "pw_vs_greedy": 0.001953125,
+   "diff_vs_mappo": -1.4657846362484155,
+   "p_vs_mappo": 0.0006617413356753084,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "STORM",
+   "method": "mappo_saturation",
+   "dg_island": {
+    "above": 0.3134851138353765,
+    "below": 0.09562171628721541,
+    "phi_mean": 0.6225335896121592,
+    "n": 2855
+   },
+   "dg_main": {
+    "above": 0.17990472065829363,
+    "below": 0.16838458207016024,
+    "phi_mean": 0.5316682824165584,
+    "n": 11545
+   },
+   "emes_island": {
+    "above": 0.10186976144422953,
+    "below": 0.04448742746615087,
+    "phi_mean": 0.5305289981831501,
+    "n": 1551
+   },
+   "emes_main": {
+    "above": 0.16063506887695542,
+    "below": 0.04739668456689237,
+    "phi_mean": 0.5742705917698441,
+    "n": 12849
+   }
+  },
+  {
+   "scenario": "STORM",
+   "method": "mappo_load_test",
+   "n": 10,
+   "load_dso_change_frac": 0.0,
+   "load_dso_change_max": 0.0,
+   "load_cont_change_mean": 2.23544944850008e-05
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "mappo",
+   "n": 10,
+   "ens_mwh": 45.1980758766309,
+   "ops": 5.725,
+   "reversals": 1.83,
+   "cls": {
+    "best": 0.6166666666666667,
+    "sub": 0.015416666666666665,
+    "neutral": 0.32916666666666666,
+    "harmful": 0.03875000000000001
+   },
+   "diff_vs_greedy": 8.220825769116784,
+   "p_vs_greedy": 0.00010614355347545025,
+   "pw_vs_greedy": 0.001953125
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "greedy",
+   "n": 10,
+   "ens_mwh": 36.97725010751411,
+   "ops": 2.855,
+   "reversals": 0.0,
+   "cls": {
+    "best": 1.0,
+    "sub": 0.0,
+    "neutral": 0.0,
+    "harmful": 0.0
+   },
+   "diff_vs_mappo": -8.220825769116784,
+   "p_vs_mappo": 0.00010614355347545025,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "hyb_gsw",
+   "n": 10,
+   "ens_mwh": 42.54752268912092,
+   "ops": 2.855,
+   "reversals": 0.0,
+   "cls": {
+    "best": 1.0,
+    "sub": 0.0,
+    "neutral": 0.0,
+    "harmful": 0.0
+   },
+   "diff_vs_greedy": 5.570272581606805,
+   "p_vs_greedy": 0.00019799735054595305,
+   "pw_vs_greedy": 0.001953125,
+   "diff_vs_mappo": -2.65055318750998,
+   "p_vs_mappo": 0.01106941935329513,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "hyb_msw",
+   "n": 10,
+   "ens_mwh": 39.73042511880994,
+   "ops": 5.875,
+   "reversals": 1.905,
+   "cls": {
+    "best": 0.6177083333333333,
+    "sub": 0.015416666666666665,
+    "neutral": 0.3275,
+    "harmful": 0.03937500000000001
+   },
+   "diff_vs_greedy": 2.7531750112958284,
+   "p_vs_greedy": 0.010351061547016252,
+   "pw_vs_greedy": 0.001953125,
+   "diff_vs_mappo": -5.467650757820956,
+   "p_vs_mappo": 0.00028649376373800846,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "mappo_phi1",
+   "n": 10,
+   "ens_mwh": 39.978283056654604,
+   "ops": 5.904999999999999,
+   "reversals": 1.9200000000000004,
+   "cls": {
+    "best": 0.618125,
+    "sub": 0.015416666666666665,
+    "neutral": 0.32666666666666666,
+    "harmful": 0.03979166666666667
+   },
+   "diff_vs_greedy": 3.001032949140491,
+   "p_vs_greedy": 0.007528406044801108,
+   "pw_vs_greedy": 0.001953125,
+   "diff_vs_mappo": -5.219792819976293,
+   "p_vs_mappo": 0.0005680629108948625,
+   "pw_vs_mappo": 0.001953125
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "mappo_saturation",
+   "dg_island": {
+    "above": 0.21361986066136787,
+    "below": 0.13197919733097832,
+    "phi_mean": 0.5611579595215568,
+    "n": 10191
+   },
+   "dg_main": {
+    "above": 0.18127821335234023,
+    "below": 0.2506533618436683,
+    "phi_mean": 0.5251327746405704,
+    "n": 4209
+   },
+   "emes_island": {
+    "above": 0.14488791689447786,
+    "below": 0.039693821760524876,
+    "phi_mean": 0.5836809459405133,
+    "n": 9145
+   },
+   "emes_main": {
+    "above": 0.15509039010466222,
+    "below": 0.026831588962892484,
+    "phi_mean": 0.6015058282079339,
+    "n": 5255
+   }
+  },
+  {
+   "scenario": "HURRICANE",
+   "method": "mappo_load_test",
+   "n": 10,
+   "load_dso_change_frac": 0.0,
+   "load_dso_change_max": 0.0,
+   "load_cont_change_mean": 2.0003797718592583e-05
+  }
+ ],
+ "max_abs_diff_vs_official_ens": 0.0
+}
