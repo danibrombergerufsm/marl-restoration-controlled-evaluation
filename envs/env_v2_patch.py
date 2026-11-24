@@ -382,6 +382,7 @@ def apply_env_v2_patch(mod, cfg: Optional[EnvV2Config] = None) -> EnvV2Config:
         if action_dict.get("der_param") == "island_fraction":
             self._island_fraction_dispatch(action_dict)
         lo, hi = cfg.emes_soc_bounds
+        ps = []
         for i, idx in enumerate(self.emes_sgen_indices):
             p = float(self.net.sgen.at[idx, "p_mw"])
             e_avail = (soc_before[i] - lo) / 100.0 * cfg.emes_capacity_mwh   # dischargeable MWh
@@ -390,6 +391,26 @@ def apply_env_v2_patch(mod, cfg: Optional[EnvV2Config] = None) -> EnvV2Config:
                 p = min(p, max(e_avail, 0.0) / cfg.dt_hours)
             elif p < 0:
                 p = -min(-p, max(e_room, 0.0) / cfg.dt_hours)
+            ps.append(p)
+        # Inside an island, storage can only charge from the surplus of the island's own
+        # sources (injections above the island load); without a surplus the charging
+        # command is curtailed. Storage connected to the substation charges from the grid.
+        if any(p < 0 for p in ps):
+            net = self.net
+            comp = _components(mod.NUM_BUSES, _in_service_edges(net))
+            em_bus = [int(net.sgen.at[idx, "bus"]) for idx in self.emes_sgen_indices]
+            for c in {comp[b] for b, p in zip(em_bus, ps) if p < 0} - {comp[0]}:
+                chg = [i for i, b in enumerate(em_bus) if comp[b] == c and ps[i] < 0]
+                inj = sum(max(float(net.sgen.at[idx, "p_mw"]), 0.0) for idx in self.dg_sgen_indices
+                          if comp[int(net.sgen.at[idx, "bus"])] == c)
+                inj += sum(max(ps[i], 0.0) for i, b in enumerate(em_bus) if comp[b] == c)
+                surplus = max(inj - float(self.load_by_bus[comp == c].sum()), 0.0)
+                demand = -sum(ps[i] for i in chg)
+                scale = min(1.0, surplus / demand) if demand > 0 else 1.0
+                for i in chg:
+                    ps[i] *= scale
+        for i, idx in enumerate(self.emes_sgen_indices):
+            p = ps[i]
             self.net.sgen.at[idx, "p_mw"] = p
             if p == 0.0:
                 self.net.sgen.at[idx, "q_mvar"] = 0.0
