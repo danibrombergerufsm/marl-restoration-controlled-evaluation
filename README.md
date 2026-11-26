@@ -1,5 +1,7 @@
 # Physics-informed MARL for distribution system restoration: a controlled evaluation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24559061.svg)](https://doi.org/10.5281/zenodo.24559061)
+
 Code, data, and trained policies for the manuscript
 
 > D. A. Bromberger and V. J. Garcia, *Physics-Informed Multi-Agent Reinforcement Learning for Distribution System Restoration under Extreme Weather: A Controlled Evaluation against Heuristic and Model-Based Benchmarks*, submitted to *Applied Energy* (under revision).
@@ -128,7 +130,11 @@ Folder and file suffixes (`v2`, `v6`) are internal identifiers of the code and o
 
 ## How to cite
 
-If you use this code or data, please cite the archived release on Zenodo and the article, once published (reference above).
+If you use this code or data, please cite the archived release:
+
+> D. A. Bromberger and V. J. Garcia, *marl-restoration-controlled-evaluation* (v2.0.0), Zenodo, 2026. https://doi.org/10.5281/zenodo.24559061
+
+and the article, once published (reference above).
 
 ## License
 
