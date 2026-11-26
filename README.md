@@ -1,6 +1,6 @@
 # Physics-informed MARL for distribution system restoration: a controlled evaluation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24559061.svg)](https://doi.org/10.5281/zenodo.24559061)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24566530.svg)](https://doi.org/10.5281/zenodo.24566530)
 
 Code, data, and trained policies for the manuscript
 
@@ -134,7 +134,7 @@ Folder and file suffixes (`v2`, `v6`) are internal identifiers of the code and o
 
 If you use this code or data, please cite the archived release:
 
-> D. A. Bromberger and V. J. Garcia, *marl-restoration-controlled-evaluation* (v2.0.0), Zenodo, 2026. https://doi.org/10.5281/zenodo.24559061
+> D. A. Bromberger and V. J. Garcia, *marl-restoration-controlled-evaluation* (v2.0.1), Zenodo, 2026. https://doi.org/10.5281/zenodo.24566530
 
 and the article, once published (reference above).
 
