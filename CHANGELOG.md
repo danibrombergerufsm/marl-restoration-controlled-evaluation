@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.0.1
+
+Adds one analysis cited in the revised manuscript. Code, checkpoints, and the results of v2.0.0 are unchanged.
+
+- Re-evaluation of the heuristic, the optimizer, and the learned policy with the failure cap raised to 20 lines or removed (`analyses/failure_cap_eval.py`). With the cap of ten lines it reproduces the official results exactly.
+- README: main-result bullets on the optimizer and on undervoltage accounting.
+
 ## v2.0.0 — revised manuscript
 
 Results of the revised manuscript (internal campaign identifier `v6`). All policies affected by the corrections below were retrained, and every evaluation was repeated.
@@ -11,8 +18,7 @@ Results of the revised manuscript (internal campaign identifier `v6`). All polic
 - New analyses:
   - undervoltage sensitivity (`ens_mwh_uv090`);
   - decision times measured in a single process (`analyses/decision_time.py`);
-  - grid-forming units in served islands (`analyses/voltage_and_islands.py`);
-  - re-evaluation of the heuristic, the optimizer, and the learned policy with the failure cap raised to 20 lines or removed (`analyses/failure_cap_eval.py`).
+  - grid-forming units in served islands (`analyses/voltage_and_islands.py`).
 
 ## v1.0.0
 
