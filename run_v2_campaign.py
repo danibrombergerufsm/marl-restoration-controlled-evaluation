@@ -29,7 +29,7 @@ restarts from scratch (the environment RNG state is not saved).
 
 Usage:
     MAPPO_OBS_FAILURES=1 python3 run_v2_campaign.py --preset smoke
-    MAPPO_OBS_FAILURES=1 python3 run_v2_campaign.py --preset main --workers 3 --out training_results_v5
+    MAPPO_OBS_FAILURES=1 python3 run_v2_campaign.py --preset main --workers 3 --out training_results_v6
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ import traceback
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.path.join(ROOT, "training_results_v5")
+OUT_DIR = os.path.join(ROOT, "training_results_v6")
 SEEDS_10 = [42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 7777]
 PRESETS = {
     "main": dict(network=33, variants=["mappo_gnn_pirl", "joint_ppo", "mlp_mappo"], seeds=SEEDS_10, steps=150_000),
@@ -187,7 +187,7 @@ def main():
     ap.add_argument("--steps", type=int)
     ap.add_argument("--checkpoint-every", type=int, default=30_000)
     ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--out", default=OUT_DIR, help="output directory (default: training_results_v5/)")
+    ap.add_argument("--out", default=OUT_DIR, help="output directory (default: training_results_v6/)")
     ap.add_argument("--intermediate-for", nargs="*", default=["mappo_gnn_pirl"],
                     help="variants that keep intermediate checkpoints (convergence curve)")
     args = ap.parse_args()

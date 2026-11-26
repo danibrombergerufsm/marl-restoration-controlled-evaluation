@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the seven automated test suites and prints one summary line per suite.
+# Runs the automated test suites and prints one summary line per suite.
 # Takes about 10-15 minutes on a laptop CPU. Exits with a non-zero code if any suite fails.
 cd "$(dirname "$0")/.."
 export MAPPO_OBS_FAILURES=1

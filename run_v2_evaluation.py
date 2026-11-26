@@ -29,8 +29,8 @@ The statistics of the paper are computed by compute_stats.py from the raw files.
 
 Usage (the commands of the paper are in run_campaign.sh):
     MAPPO_OBS_FAILURES=1 python3 run_v2_evaluation.py --network 33 --methods mappo_gnn_pirl greedy_fixed \\
-        --train-dir training_results_v5 --out evaluation_results_v5 --workers 3
-    python3 run_v2_evaluation.py --network 33 --out evaluation_results_v5 --summarize-only
+        --train-dir training_results_v6 --out evaluation_results_v6 --workers 3
+    python3 run_v2_evaluation.py --network 33 --out evaluation_results_v6 --summarize-only
 """
 from __future__ import annotations
 
@@ -276,8 +276,8 @@ def main():
     ap.add_argument("--episodes", type=int, default=20, help="episodes per scenario per seed")
     ap.add_argument("--step", type=int, default=150_000, help="training step of the evaluated checkpoint")
     ap.add_argument("--zero-shot", action="store_true", help="(69-bus) evaluate models trained on the 33-bus feeder")
-    ap.add_argument("--train-dir", default=os.path.join(ROOT, "training_results_v5"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "evaluation_results_v5"))
+    ap.add_argument("--train-dir", default=os.path.join(ROOT, "training_results_v6"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "evaluation_results_v6"))
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--summarize-only", action="store_true")
     ap.add_argument("--placement", default="base", help="DG/EMES placement (envs/placements.py)")

@@ -249,12 +249,12 @@ def summarize():
         o = os.path.join(OFFICIAL, f"mappo_gnn_pirl_seed{s}.json")
         if os.path.exists(o):
             ref = json.load(open(o))["results"]
-            sanity += [abs(ref[sc]["ens_mwh"] - r[sc]["ens_mwh"]) for sc in SCENARIOS]
+            sanity += [abs(ref[sc].get("mean", ref[sc])["ens_mwh"] - r[sc]["ens_mwh"]) for sc in SCENARIOS]
     for s, r in data["greedy"].items():
         o = os.path.join(OFFICIAL, f"greedy_fixed_seed{s}.json")
         if os.path.exists(o):
             ref = json.load(open(o))["results"]
-            sanity += [abs(ref[sc]["ens_mwh"] - r[sc]["ens_mwh"]) for sc in SCENARIOS]
+            sanity += [abs(ref[sc].get("mean", ref[sc])["ens_mwh"] - r[sc]["ens_mwh"]) for sc in SCENARIOS]
     for sc in SCENARIOS:
         for m in METHODS:
             v = data[m]

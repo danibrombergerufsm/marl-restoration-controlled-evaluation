@@ -5,13 +5,13 @@ Result figures of the paper (vector PDF, LaTeX fonts), saved to
 figures_<campaign>/. They are computed only from the evaluation JSON files and
 the training curves; no simulation is run.
 
-    fig_v5_training.pdf        ENS of the intermediate checkpoints
-    fig_v5_stability.pdf       KL divergence between successive policies
-    fig_v5_main.pdf            ENS per scenario and critical load served, 33-bus feeder
-    fig_v5_ablation.pdf        ablation of the physics-informed formulation
-    fig_v5_generalization.pdf  zero-shot transfer to the 69-bus feeder and DER placements
+    fig_v6_training.pdf        ENS of the intermediate checkpoints
+    fig_v6_stability.pdf       KL divergence between successive policies
+    fig_v6_main.pdf            ENS per scenario and critical load served, 33-bus feeder
+    fig_v6_ablation.pdf        ablation of the physics-informed formulation
+    fig_v6_generalization.pdf  zero-shot transfer to the 69-bus feeder and DER placements
 
-Usage: python3 generate_figures.py      (paper: campaign v5, corrected greedy heuristic; requires LaTeX)
+Usage: python3 generate_figures.py      (paper: campaign v6, corrected greedy heuristic; requires LaTeX)
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, "figures_v5")   # reset from --campaign in __main__
+OUT = os.path.join(ROOT, "figures_v6")   # reset from --campaign in __main__
 SEEDS10 = [42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 7777]
 SEEDS5 = SEEDS10[:5]
 SCEN = ["ALERT", "STORM", "HURRICANE"]
@@ -47,7 +47,7 @@ LABEL = {"hindsight_oracle": "Hindsight oracle", "rolling_optimizer": "Causal op
 HATCH = {"hindsight_oracle": "//"}
 
 # campaign and greedy heuristic (set by --campaign / --greedy)
-CAMP, G = "v5", "greedy_fixed"
+CAMP, G = "v6", "greedy_fixed"
 
 plt.rcParams.update({
     "text.usetex": True, "font.family": "serif", "font.size": 8, "axes.titlesize": 8,
@@ -250,7 +250,7 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("figs", nargs="*", default=["training", "stability", "main", "ablation", "generalization"])
-    ap.add_argument("--campaign", default="v5")
+    ap.add_argument("--campaign", default="v6")
     ap.add_argument("--greedy", default="greedy_fixed", choices=["greedy_v2", "greedy_fixed"])
     a = ap.parse_args()
     CAMP, G = a.campaign, a.greedy

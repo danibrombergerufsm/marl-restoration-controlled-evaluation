@@ -12,8 +12,8 @@ Usage:
 e.g.
     MAPPO_OBS_FAILURES=1 python3 run_v2_evaluation.py --network 33 \\
         --methods mappo_gnn_pirl greedy_fixed --seeds 42 \\
-        --train-dir training_results_v5 --out /tmp/repro
-    python3 tools/check_reproduction.py /tmp/repro/ieee33/raw evaluation_results_v5/ieee33/raw
+        --train-dir training_results_v6 --out /tmp/repro
+    python3 tools/check_reproduction.py /tmp/repro/ieee33/raw evaluation_results_v6/ieee33/raw
 """
 from __future__ import annotations
 

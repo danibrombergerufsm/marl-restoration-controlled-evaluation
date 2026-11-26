@@ -15,8 +15,8 @@ Test: paired t-test (seeds as units); paired Wilcoxon test as a non-parametric
 check; 95% bootstrap CI (10,000 resamples) of the mean difference.
 Output: evaluation_results_<campaign>/stats_<campaign>_<greedy>.csv
 
-Usage: python3 compute_stats.py            (paper: campaign v5, corrected greedy heuristic)
-       python3 compute_stats.py --campaign v5 --greedy greedy_fixed
+Usage: python3 compute_stats.py            (paper: campaign v6, corrected greedy heuristic)
+       python3 compute_stats.py --campaign v6 --greedy greedy_fixed
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from scipy.stats import ttest_rel, wilcoxon
 ROOT = os.path.dirname(os.path.abspath(__file__))
 S10 = [42, 123, 456, 789, 1024, 2048, 3141, 4096, 5555, 7777]
 SCEN = ["ALERT", "STORM", "HURRICANE"]
-CAMP = "v5"  # set by --campaign
+CAMP = "v6"  # set by --campaign
 
 
 def _alert100(raw_dir: str, scen: str) -> str:
@@ -90,7 +90,7 @@ def family(name, raw, ref, others, metrics, seeds):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--campaign", default="v5", help="suffix of the evaluation_results_<campaign> folders")
+    ap.add_argument("--campaign", default="v6", help="suffix of the evaluation_results_<campaign> folders")
     ap.add_argument("--greedy", default="greedy_fixed", help="greedy heuristic compared (greedy_v2 | greedy_fixed)")
     args = ap.parse_args()
     CAMP, G = args.campaign, args.greedy
