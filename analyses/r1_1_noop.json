@@ -10,29 +10,29 @@
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 387
+     "chose_noop": 440
     },
     "HURRICANE": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 115
+     "chose_noop": 425
     }
    },
    "456": {
     "ALERT": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 479
+     "chose_noop": 476
     },
     "STORM": {
      "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 407
+     "no_noop": 2,
+     "chose_noop": 317
     },
     "HURRICANE": {
      "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 354
+     "no_noop": 25,
+     "chose_noop": 147
     }
    },
    "123": {
@@ -44,7 +44,7 @@
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 446
+     "chose_noop": 445
     },
     "HURRICANE": {
      "steps": 480,
@@ -56,51 +56,68 @@
     "ALERT": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 471
+     "chose_noop": 475
     },
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 269
+     "chose_noop": 460
     },
     "HURRICANE": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 241
-    }
-   },
-   "1024": {
-    "ALERT": {
-     "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 472
-    },
-    "STORM": {
-     "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 420
-    },
-    "HURRICANE": {
-     "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 480
+     "chose_noop": 446
     }
    },
    "2048": {
     "ALERT": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 454
+     "chose_noop": 473
     },
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 240
+     "chose_noop": 448
     },
     "HURRICANE": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 139
+     "chose_noop": 433
+    }
+   },
+   "1024": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 469
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 412
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 387
+    }
+   },
+   "4096": {
+    "ALERT": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 456
+    },
+    "STORM": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 246
+    },
+    "HURRICANE": {
+     "steps": 480,
+     "no_noop": 0,
+     "chose_noop": 181
     }
    },
    "3141": {
@@ -112,29 +129,12 @@
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 459
+     "chose_noop": 452
     },
     "HURRICANE": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 446
-    }
-   },
-   "4096": {
-    "ALERT": {
-     "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 477
-    },
-    "STORM": {
-     "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 448
-    },
-    "HURRICANE": {
-     "steps": 480,
-     "no_noop": 0,
-     "chose_noop": 431
+     "chose_noop": 433
     }
    },
    "5555": {
@@ -146,29 +146,29 @@
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 456
+     "chose_noop": 268
     },
     "HURRICANE": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 449
+     "chose_noop": 212
     }
    },
    "7777": {
     "ALERT": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 477
+     "chose_noop": 462
     },
     "STORM": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 450
+     "chose_noop": 285
     },
     "HURRICANE": {
      "steps": 480,
      "no_noop": 0,
-     "chose_noop": 436
+     "chose_noop": 99
     }
    }
   },
@@ -349,17 +349,17 @@
   "mappo_gnn_pirl_ALERT": {
    "steps": 4800,
    "pct_no_noop_available": 0.0,
-   "pct_topology_kept": 98.72916666666667
+   "pct_topology_kept": 98.33333333333333
   },
   "mappo_gnn_pirl_STORM": {
    "steps": 4800,
-   "pct_no_noop_available": 0.0,
-   "pct_topology_kept": 82.95833333333333
+   "pct_no_noop_available": 0.041666666666666664,
+   "pct_topology_kept": 78.60416666666667
   },
   "mappo_gnn_pirl_HURRICANE": {
    "steps": 4800,
-   "pct_no_noop_available": 0.0,
-   "pct_topology_kept": 73.54166666666667
+   "pct_no_noop_available": 0.5208333333333334,
+   "pct_topology_kept": 66.70833333333333
   },
   "greedy_fixed_ALERT": {
    "steps": 4800,

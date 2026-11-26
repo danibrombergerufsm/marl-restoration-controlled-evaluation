@@ -1,0 +1,45 @@
+{
+ "ms_per_step": {
+  "greedy_fixed": {
+   "ALERT": 0.07212823632774719,
+   "STORM": 0.09329605260669875,
+   "HURRICANE": 0.10512558045674165
+  },
+  "rolling_optimizer_nocache": {
+   "ALERT": 139.2677569476089,
+   "STORM": 128.414851860887,
+   "HURRICANE": 95.95585522005825
+  },
+  "rolling_optimizer": {
+   "ALERT": 8.096311483839397,
+   "STORM": 34.529060197019135,
+   "HURRICANE": 32.400986799661446
+  },
+  "mappo_gnn_pirl": {
+   "ALERT": 4.202251172440204,
+   "STORM": 4.014987508506036,
+   "HURRICANE": 4.018561922445467
+  },
+  "mlp_mappo": {
+   "ALERT": 0.6275437585120218,
+   "STORM": 0.6361068471354278,
+   "HURRICANE": 0.6352404803490369
+  },
+  "joint_ppo": {
+   "ALERT": 4.059491574662388,
+   "STORM": 4.052172831224096,
+   "HURRICANE": 4.030610779874324
+  }
+ },
+ "meta": {
+  "threads": 1,
+  "seeds": [
+   42,
+   123,
+   456
+  ],
+  "episodes_per_scenario": 5,
+  "torch": "2.12.1",
+  "python": "3.14.0"
+ }
+}

@@ -1,0 +1,31 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Method & Scenario & ENS (MWh) & Load served (\%) & Critical served (\%) & SAIDI (min) & Decision (ms) \\
+\midrule
+Hindsight oracle (perfect failure foresight) & Normal & 0.00 [0.00, 0.00] & 100.0 & 100.0 & 0 & 0.4 \\
+ & Alert & 0.01 [0.00, 0.02] & 100.0 & 100.0 & 0 & 0.6 \\
+ & Storm & 5.66 [4.50, 6.95] & 93.6 & 94.6 & 97 & 2.0 \\
+ & Hurricane & 41.32 [39.97, 42.74] & 53.7 & 49.6 & 635 & 2.5 \\
+\midrule
+Rolling one-step optimizer (exact AC) & Normal & 0.00 [0.00, 0.01] & 100.0 & 100.0 & 0 & 7.1 \\
+ & Alert & 0.25 [0.15, 0.35] & 99.7 & 99.8 & 4 & 10.6 \\
+ & Storm & 8.07 [6.80, 9.47] & 91.0 & 91.9 & 138 & 41.2 \\
+ & Hurricane & 43.94 [42.56, 45.34] & 50.7 & 46.5 & 679 & 47.5 \\
+\midrule
+MAPPO-GNN-PIRL (proposed) & Normal & 0.00 [0.00, 0.01] & 100.0 & 100.0 & 0 & 5.2 \\
+ & Alert & 0.63 [0.38, 0.92] & 99.3 & 99.6 & 12 & 5.2 \\
+ & Storm & 11.67 [9.92, 14.00] & 86.9 & 88.9 & 207 & 5.1 \\
+ & Hurricane & 48.43 [47.13, 49.78] & 45.7 & 44.4 & 783 & 5.1 \\
+\midrule
+MAPPO with MLP encoder & Normal & 0.00 [0.00, 0.01] & 100.0 & 100.0 & 0 & 0.8 \\
+ & Alert & 0.62 [0.38, 0.88] & 99.3 & 99.5 & 12 & 0.8 \\
+ & Storm & 11.83 [10.21, 13.48] & 86.7 & 88.8 & 211 & 0.8 \\
+ & Hurricane & 49.26 [46.66, 51.69] & 44.7 & 42.6 & 794 & 0.8 \\
+\midrule
+Greedy reconfiguration (corrected) & Normal & 0.00 [0.00, 0.01] & 100.0 & 100.0 & 0 & 0.1 \\
+ & Alert & 0.25 [0.15, 0.35] & 99.7 & 99.8 & 4 & 0.1 \\
+ & Storm & 8.77 [7.47, 10.21] & 90.2 & 90.7 & 146 & 0.1 \\
+ & Hurricane & 44.84 [43.52, 46.18] & 49.7 & 45.2 & 693 & 0.1 \\
+\midrule
+\bottomrule
+\end{tabular}

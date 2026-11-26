@@ -1,0 +1,358 @@
+{
+ "voltage": [
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "method": "greedy_fixed",
+   "ens_mwh": 7.837150011259316,
+   "ens_mwh_uv090": 17.412225011259316,
+   "steps_undervoltage090_pct": 22.375000000000007,
+   "steps_nonconvergent_pct": 1.4583333333333335
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "method": "rolling_optimizer",
+   "ens_mwh": 6.817675012201816,
+   "ens_mwh_uv090": 12.264000012201816,
+   "steps_undervoltage090_pct": 13.125,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "method": "hindsight_oracle",
+   "ens_mwh": 4.710075014062225,
+   "ens_mwh_uv090": 11.138050014062225,
+   "steps_undervoltage090_pct": 15.229166666666666,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "method": "mappo_gnn_pirl",
+   "ens_mwh": 9.934376193780334,
+   "ens_mwh_uv090": 14.960026193780333,
+   "steps_undervoltage090_pct": 12.041666666666668,
+   "steps_nonconvergent_pct": 0.2708333333333333
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "method": "mlp_mappo",
+   "ens_mwh": 9.726937620086057,
+   "ens_mwh_uv090": 14.449987620086054,
+   "steps_undervoltage090_pct": 12.9375,
+   "steps_nonconvergent_pct": 1.4166666666666665
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "method": "joint_ppo",
+   "ens_mwh": 10.42722985532774,
+   "ens_mwh_uv090": 16.07072985532774,
+   "steps_undervoltage090_pct": 15.833333333333337,
+   "steps_nonconvergent_pct": 1.2916666666666665
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "test": "mappo_gnn_pirl vs greedy_fixed",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 14.960026193780333,
+   "method_mean": 17.412225011259316,
+   "p_paired_t": 0.02598008936230103
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "test": "mappo_gnn_pirl vs greedy_fixed",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 12.041666666666668,
+   "method_mean": 22.375000000000007,
+   "p_paired_t": 0.0004056662640644575
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "test": "mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 14.960026193780333,
+   "method_mean": 12.264000012201816,
+   "p_paired_t": 0.002427277793145454
+  },
+  {
+   "net": 33,
+   "scenario": "STORM",
+   "test": "mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 12.041666666666668,
+   "method_mean": 13.125,
+   "p_paired_t": 0.3698787706641349
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "method": "greedy_fixed",
+   "ens_mwh": 39.639450099421296,
+   "ens_mwh_uv090": 42.025550099421295,
+   "steps_undervoltage090_pct": 6.583333333333333,
+   "steps_nonconvergent_pct": 0.5208333333333334
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "method": "rolling_optimizer",
+   "ens_mwh": 38.01672506039459,
+   "ens_mwh_uv090": 40.037150060394595,
+   "steps_undervoltage090_pct": 5.520833333333333,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "method": "hindsight_oracle",
+   "ens_mwh": 35.17322506581452,
+   "ens_mwh_uv090": 38.19592506581452,
+   "steps_undervoltage090_pct": 7.5,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "method": "mappo_gnn_pirl",
+   "ens_mwh": 45.6993985304626,
+   "ens_mwh_uv090": 47.458673530462605,
+   "steps_undervoltage090_pct": 4.541666666666667,
+   "steps_nonconvergent_pct": 0.10416666666666667
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "method": "mlp_mappo",
+   "ens_mwh": 45.03087784247772,
+   "ens_mwh_uv090": 46.30807784247772,
+   "steps_undervoltage090_pct": 4.062499999999999,
+   "steps_nonconvergent_pct": 0.16666666666666669
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "method": "joint_ppo",
+   "ens_mwh": 46.01306403030314,
+   "ens_mwh_uv090": 47.91458903030314,
+   "steps_undervoltage090_pct": 5.354166666666666,
+   "steps_nonconvergent_pct": 0.020833333333333336
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "test": "mappo_gnn_pirl vs greedy_fixed",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 47.458673530462605,
+   "method_mean": 42.025550099421295,
+   "p_paired_t": 0.0008456941540783054
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "test": "mappo_gnn_pirl vs greedy_fixed",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 4.541666666666667,
+   "method_mean": 6.583333333333333,
+   "p_paired_t": 0.004489451737204818
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "test": "mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 47.458673530462605,
+   "method_mean": 40.037150060394595,
+   "p_paired_t": 5.362108991383391e-05
+  },
+  {
+   "net": 33,
+   "scenario": "HURRICANE",
+   "test": "mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 4.541666666666667,
+   "method_mean": 5.520833333333333,
+   "p_paired_t": 0.1374987752304904
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "method": "greedy_fixed",
+   "ens_mwh": 15.638520009172098,
+   "ens_mwh_uv090": 28.57338000917209,
+   "steps_undervoltage090_pct": 23.020833333333336,
+   "steps_nonconvergent_pct": 1.2083333333333335
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "method": "rolling_optimizer",
+   "ens_mwh": 14.412481006889521,
+   "ens_mwh_uv090": 24.256627006889524,
+   "steps_undervoltage090_pct": 20.062499999999996,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "method": "hindsight_oracle",
+   "ens_mwh": 11.52807800767911,
+   "ens_mwh_uv090": 23.164179507679112,
+   "steps_undervoltage090_pct": 23.270833333333336,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "method": "zs33_mappo_gnn_pirl",
+   "ens_mwh": 21.849660776892982,
+   "ens_mwh_uv090": 33.58605027689298,
+   "steps_undervoltage090_pct": 25.0,
+   "steps_nonconvergent_pct": 0.27083333333333337
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "method": "zs33_joint_ppo",
+   "ens_mwh": 21.44129945374207,
+   "ens_mwh_uv090": 35.819635453742066,
+   "steps_undervoltage090_pct": 28.9375,
+   "steps_nonconvergent_pct": 0.6875000000000001
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "test": "zs33_mappo_gnn_pirl vs greedy_fixed",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 33.58605027689298,
+   "method_mean": 28.57338000917209,
+   "p_paired_t": 0.00031635741895895533
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "test": "zs33_mappo_gnn_pirl vs greedy_fixed",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 25.0,
+   "method_mean": 23.020833333333336,
+   "p_paired_t": 0.30443290914834165
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "test": "zs33_mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 33.58605027689298,
+   "method_mean": 24.256627006889524,
+   "p_paired_t": 5.971550928911382e-06
+  },
+  {
+   "net": 69,
+   "scenario": "STORM",
+   "test": "zs33_mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 25.0,
+   "method_mean": 20.062499999999996,
+   "p_paired_t": 0.03442776035788612
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "method": "greedy_fixed",
+   "ens_mwh": 37.83644655962457,
+   "ens_mwh_uv090": 42.142598559624574,
+   "steps_undervoltage090_pct": 8.875000000000002,
+   "steps_nonconvergent_pct": 0.4166666666666667
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "method": "rolling_optimizer",
+   "ens_mwh": 35.36794001450412,
+   "ens_mwh_uv090": 37.82383601450412,
+   "steps_undervoltage090_pct": 6.666666666666667,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "method": "hindsight_oracle",
+   "ens_mwh": 32.82303051788684,
+   "ens_mwh_uv090": 36.04356001788684,
+   "steps_undervoltage090_pct": 8.25,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "method": "zs33_mappo_gnn_pirl",
+   "ens_mwh": 48.505671930689694,
+   "ens_mwh_uv090": 50.751658930689686,
+   "steps_undervoltage090_pct": 4.75,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "method": "zs33_joint_ppo",
+   "ens_mwh": 47.84984352852702,
+   "ens_mwh_uv090": 51.39255952852703,
+   "steps_undervoltage090_pct": 7.166666666666667,
+   "steps_nonconvergent_pct": 0.0
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "test": "zs33_mappo_gnn_pirl vs greedy_fixed",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 50.751658930689686,
+   "method_mean": 42.142598559624574,
+   "p_paired_t": 0.0013454714259332578
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "test": "zs33_mappo_gnn_pirl vs greedy_fixed",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 4.75,
+   "method_mean": 8.875000000000002,
+   "p_paired_t": 0.014948941288089686
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "test": "zs33_mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "ens_mwh_uv090",
+   "ref_mean": 50.751658930689686,
+   "method_mean": 37.82383601450412,
+   "p_paired_t": 6.025087920958774e-05
+  },
+  {
+   "net": 69,
+   "scenario": "HURRICANE",
+   "test": "zs33_mappo_gnn_pirl vs rolling_optimizer",
+   "metric": "steps_undervoltage090_pct",
+   "ref_mean": 4.75,
+   "method_mean": 6.666666666666667,
+   "p_paired_t": 0.02791190376208931
+  }
+ ],
+ "islands": {
+  "ieee33": {
+   "served_island_steps": 46312,
+   "pct_with_dg_slack": 91.13404733114528,
+   "pct_energy_storage_only_islands": 3.921874053874896
+  },
+  "ieee69": {
+   "served_island_steps": 36391,
+   "pct_with_dg_slack": 86.67527685416724,
+   "pct_energy_storage_only_islands": 2.0154760967400134
+  }
+ }
+}

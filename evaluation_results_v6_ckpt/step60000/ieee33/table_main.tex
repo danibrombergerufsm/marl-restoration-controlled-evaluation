@@ -1,0 +1,11 @@
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Method & Scenario & ENS (MWh) & Load served (\%) & Critical served (\%) & SAIDI (min) & Decision (ms) \\
+\midrule
+MAPPO-GNN-PIRL (proposed) & Normal & 0.00 [0.00, 0.01] & 100.0 & 100.0 & 0 & 5.1 \\
+ & Alert & 0.35 [0.21, 0.53] & 99.6 & 99.7 & 6 & 5.0 \\
+ & Storm & 10.15 [8.45, 12.09] & 88.6 & 91.3 & 187 & 5.1 \\
+ & Hurricane & 46.10 [43.30, 48.67] & 48.3 & 48.0 & 753 & 4.9 \\
+\midrule
+\bottomrule
+\end{tabular}
