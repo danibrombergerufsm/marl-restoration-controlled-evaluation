@@ -21,7 +21,8 @@ Under a common simulator, common failure sequences, and paired statistics over t
 
 - The heuristic leaves less energy not supplied in every scenario on both feeders. The difference is significant after Holm correction in the Hurricane scenario on the 33-bus feeder, and in the Storm and Hurricane scenarios on the 69-bus feeder.
 - The heuristic decides about forty times faster.
-- A causal one-step optimizer is better than both.
+- A causal one-step optimizer leaves less energy not supplied than both, but its advantage over the heuristic is not robust to the AC power-flow check of the islands.
+- Counting load at buses below 0.90 pu as unserved reverses the comparison in the Storm scenario on the 33-bus feeder.
 - The graph, Transformer, and recurrent encoders bring no measurable gain over a flat MLP encoder.
 
 ## Installation
@@ -89,6 +90,7 @@ This runs training, every evaluation, the statistics, and the figures.
 | Learning plateau (Sections 4.3, 5.2) | `analyses/plateau.json` | `analyses/plateau.py` |
 | Load-estimation errors (Section 4.6) | `evaluation_results_v6_noise/` | `run_v2_evaluation.py` |
 | Failure cap (Section 4.4), failure independence (Section 2.2) | `analyses/r1_8_failure_cap_ieee*.json` | `analyses/r1_8_failure_cap.py` |
+| Re-evaluation with the failure cap raised to 20 or removed (Section 4.4) | `analyses/failure_cap_eval/` | `analyses/failure_cap_eval.py` |
 | AC check of islands (Section 4.9, Table 4) | `analyses/r1_3_island_acpf/`, `analyses/voltage_and_islands.json` | `analyses/r1_3_island_acpf.py`, `analyses/voltage_and_islands.py` |
 | No-operation availability (Section 2.3) | `analyses/r1_1_noop.json` | `analyses/r1_1_noop.py` |
 | Out-of-range actions (Section 3.4.1) | `analyses/r1_7_action_bounds.json` | `analyses/r1_7_action_bounds.py` (from the repository root: `python3 analyses/r1_7_action_bounds.py "$PWD" > analyses/r1_7_action_bounds.json`) |

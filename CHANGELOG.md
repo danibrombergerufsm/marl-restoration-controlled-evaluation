@@ -11,7 +11,8 @@ Results of the revised manuscript (internal campaign identifier `v6`). All polic
 - New analyses:
   - undervoltage sensitivity (`ens_mwh_uv090`);
   - decision times measured in a single process (`analyses/decision_time.py`);
-  - grid-forming units in served islands (`analyses/voltage_and_islands.py`).
+  - grid-forming units in served islands (`analyses/voltage_and_islands.py`);
+  - re-evaluation of the heuristic, the optimizer, and the learned policy with the failure cap raised to 20 lines or removed (`analyses/failure_cap_eval.py`).
 
 ## v1.0.0
 
